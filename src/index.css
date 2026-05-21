@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3b82f6; /* blue-500 */
+  --color-secondary: #10b981; /* emerald-500 */
+  --color-accent: #8b5cf6; /* violet-500 */
+  
+  --color-dark-bg: #0f172a; /* slate-900 */
+  --color-dark-card: #1e293b; /* slate-800 */
+  --color-dark-text: #f8fafc; /* slate-50 */
+  --color-dark-muted: #94a3b8; /* slate-400 */
+  --color-dark-border: #334155; /* slate-700 */
+
+  --color-light-bg: #f8fafc; /* slate-50 */
+  --color-light-card: #ffffff; /* white */
+  --color-light-text: #0f172a; /* slate-900 */
+  --color-light-muted: #64748b; /* slate-500 */
+  --color-light-border: #e2e8f0; /* slate-200 */
+}
+
+@layer base {
+  :root {
+    --bg: var(--color-light-bg);
+    --card: var(--color-light-card);
+    --text: var(--color-light-text);
+    --muted: var(--color-light-muted);
+    --border: var(--color-light-border);
+  }
+  
+  .dark {
+    --bg: var(--color-dark-bg);
+    --card: var(--color-dark-card);
+    --text: var(--color-dark-text);
+    --muted: var(--color-dark-muted);
+    --border: var(--color-dark-border);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  .card-base {
+    @apply bg-[var(--card)] rounded-xl border border-[var(--border)] shadow-sm overflow-hidden;
+  }
+  
+  .glass-effect {
+    @apply bg-[var(--card)]/80 backdrop-blur-md border border-[var(--border)] shadow-sm;
+  }
+}
